@@ -1,17 +1,19 @@
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM nginxinc/nginx-unprivileged:alpine3.24@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+
 LABEL org.opencontainers.image.source=https://github.com/BenBashford/portfolio-site
 
 USER root
+
 RUN alpine_ver="$(cut -d. -f1,2 /etc/alpine-release)" \
     && printf '%s\n' "@nginx https://nginx.org/packages/alpine/v${alpine_ver}/main" >> /etc/apk/repositories \
-    && apk upgrade --no-cache \
-    && apk add --upgrade --no-cache \
-        nginx@nginx \
-        nginx-module-geoip@nginx \
-        nginx-module-image-filter@nginx \
-        nginx-module-njs@nginx \
-        nginx-module-xslt@nginx \
+    && apk add --no-cache \
+        nginx@nginx=1.30.9-r1 \
+        nginx-module-geoip@nginx=1.30.9-r1 \
+        nginx-module-image-filter@nginx=1.30.9-r1 \
+        nginx-module-njs@nginx=1.30.9.1.0.3-r1 \
+        nginx-module-xslt@nginx=1.30.9-r1 \
     && rm -f /etc/nginx/nginx.conf.apk-new /etc/nginx/conf.d/default.conf.apk-new
+
 USER 101
 
 COPY site/ /usr/share/nginx/html/
