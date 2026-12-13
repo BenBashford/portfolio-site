@@ -12,6 +12,8 @@ RUN alpine_ver="$(cut -d. -f1,2 /etc/alpine-release)" \
         nginx-module-image-filter@nginx=1.30.9-r1 \
         nginx-module-njs@nginx=1.30.9.1.0.3-r1 \
         nginx-module-xslt@nginx=1.30.9-r1 \
+        brotli-libs=1.2.1-r0 \
+        busybox=1.37.0-r32 \
     && rm -f /etc/nginx/nginx.conf.apk-new /etc/nginx/conf.d/default.conf.apk-new
 
 USER 101
